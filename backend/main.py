@@ -105,3 +105,21 @@ def add_inventory(item: InventoryItem, current_user: dict = Depends(get_current_
     new_item = {"id": len(FAKE_INVENTORY) + 1, **item.dict()}
     FAKE_INVENTORY.append(new_item)
     return new_item
+
+class SaleRecord(BaseModel):
+    item_id: int
+    quantity: int
+
+@app.post("/api/sales")
+def record_sale(sale: SaleRecord, current_user: dict = Depends(get_current_user)):
+    # Both owners and staff can record sales
+    for item in FAKE_INVENTORY:
+        if item["id"] == sale.item_id:
+            if item["stock"] < sale.quantity:
+                raise HTTPException(status_code=400, detail="Not enough stock available")
+            
+            # Deduct stock
+            item["stock"] -= sale.quantity
+            return {"status": "success", "new_stock": item["stock"], "item": item}
+            
+    raise HTTPException(status_code=404, detail="Item not found")

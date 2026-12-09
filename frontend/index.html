@@ -6,219 +6,52 @@
   <title>JewelMind AI — FYP-I Data Pipeline Demo</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --ink: #e2e8f0;
-      --muted: #94a3b8;
-      --amber: #f59e0b;
-      --green: #10b981;
-      --red: #ef4444;
-      --accent: #38bdf8;
+      --bg: #0f172a; --card: #1e293b; --ink: #e2e8f0; --muted: #94a3b8;
+      --amber: #f59e0b; --green: #10b981; --red: #ef4444; --accent: #38bdf8;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-
-    header {
-      padding: 24px 32px;
-      border-bottom: 1px solid #334155;
-    }
-
-    h1 {
-      margin: 0 0 4px;
-      font-size: 22px;
-    }
-
-    .sub {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .banner {
-      margin: 16px 32px 0;
-      padding: 14px 18px;
-      background: var(--amber);
-      color: #1a1400;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      line-height: 1.4;
-    }
-
-    main {
-      padding: 24px 32px 60px;
-      max-width: 1200px;
-    }
-
-    section {
-      margin-bottom: 32px;
-    }
-
-    h2 {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 8px;
-      padding: 14px 16px;
-    }
-
-    .card-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .card-val {
-      font-size: 22px;
-      font-weight: 600;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th,
-    td {
-      padding: 8px 10px;
-      text-align: left;
-      border-bottom: 1px solid #334155;
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 500;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    tr:hover td {
-      background: #243044;
-    }
-
-    .num {
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .tag-good {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--green);
-    }
-
-    .tag-bad {
-      background: rgba(239, 68, 68, 0.15);
-      color: var(--red);
-    }
-
-    .tag-tie {
-      background: rgba(100, 116, 139, 0.2);
-      color: var(--muted);
-    }
-
-    .chart-wrap {
-      background: var(--card);
-      border-radius: 8px;
-      padding: 16px;
-    }
-
-    .chart-header {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    select {
-      background: #0f172a;
-      color: var(--ink);
-      border: 1px solid #334155;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 13px;
-    }
-
-    svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .footer {
-      color: var(--muted);
-      font-size: 12px;
-      padding-top: 16px;
-      border-top: 1px solid #334155;
-      line-height: 1.6;
-    }
-
-    .error {
-      background: var(--red);
-      color: white;
-      padding: 14px;
-      border-radius: 8px;
-      font-weight: 500;
-      line-height: 1.5;
-    }
-
-    code {
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--accent);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 12px;
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    header { padding: 24px 32px; border-bottom: 1px solid #334155; }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    .sub { color: var(--muted); font-size: 14px; }
+    .banner { margin: 16px 32px 0; padding: 14px 18px; background: var(--amber); color: #1a1400; border-radius: 8px; font-weight: 600; font-size: 14px; line-height: 1.4; }
+    main { padding: 24px 32px 60px; max-width: 1200px; }
+    section { margin-bottom: 32px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border-radius: 8px; padding: 14px 16px; }
+    .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; }
+    .card-val { font-size: 22px; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #334155; }
+    th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    tr:hover td { background: #243044; }
+    .num { font-variant-numeric: tabular-nums; text-align: right; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .tag-good { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+    .tag-bad { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+    .tag-tie { background: rgba(100, 116, 139, 0.2); color: var(--muted); }
+    .chart-wrap { background: var(--card); border-radius: 8px; padding: 16px; }
+    .chart-header { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+    select { background: #0f172a; color: var(--ink); border: 1px solid #334155; border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+    svg { width: 100%; height: auto; display: block; }
+    .footer { color: var(--muted); font-size: 12px; padding-top: 16px; border-top: 1px solid #334155; line-height: 1.6; }
+    .error { background: var(--red); color: white; padding: 14px; border-radius: 8px; font-weight: 500; line-height: 1.5; }
+    code { background: rgba(56, 189, 248, 0.1); color: var(--accent); padding: 1px 6px; border-radius: 4px; font-size: 12px; }
   </style>
 </head>
 
 <body>
 
-  <div id="login-overlay"
-    style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.95); z-index:9999; display:flex; justify-content:center; align-items:center;">
+  <!-- LOGIN OVERLAY -->
+  <div id="login-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.95); z-index:9999; display:flex; justify-content:center; align-items:center;">
     <div style="background:var(--card); padding:32px; border-radius:8px; width:300px; text-align:center;">
       <h2 style="margin-top:0;">JewelMind AI</h2>
       <p style="color:var(--muted); font-size:14px; margin-bottom:20px;">Login to Dashboard</p>
-      <input type="text" id="username" placeholder="Username (owner)"
-        style="width:100%; padding:10px; margin-bottom:12px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white;">
-      <input type="password" id="password" placeholder="Password (password123)"
-        style="width:100%; padding:10px; margin-bottom:20px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white;">
-      <button onclick="doLogin()"
-        style="width:100%; padding:10px; background:var(--accent); border:none; border-radius:4px; font-weight:bold; cursor:pointer;">Login</button>
-      <p id="login-error" style="color:var(--red); font-size:12px; margin-top:10px; display:none;">Invalid credentials
-      </p>
+      <input type="text" id="username" placeholder="Username (owner)" value="owner" style="width:100%; padding:10px; margin-bottom:12px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white;">
+      <input type="password" id="password" placeholder="Password (password123)" value="password123" style="width:100%; padding:10px; margin-bottom:20px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white;">
+      <button onclick="doLogin()" style="width:100%; padding:10px; background:var(--accent); border:none; border-radius:4px; font-weight:bold; cursor:pointer;">Login</button>
+      <p id="login-error" style="color:var(--red); font-size:12px; margin-top:10px; display:none;">Invalid credentials</p>
     </div>
   </div>
 
@@ -253,21 +86,23 @@
       </div>
     </section>
 
+    <!-- INVENTORY SECTION -->
     <section id="inventory-section" style="display:none; margin-top:32px;">
       <h2>Inventory Management</h2>
+      
+      <!-- Low Stock Alert -->
+      <div id="low-stock-alert" style="display:none; background:rgba(239,68,68,0.2); border:1px solid var(--red); color:var(--red); padding:12px; border-radius:8px; margin-bottom:16px; font-weight:bold;">
+        ⚠️ Alert: Some items are running low on stock!
+      </div>
 
       <!-- Add Item Form (Only visible to Owner) -->
       <div id="add-item-form" class="card" style="display:none; margin-bottom:16px;">
         <h3 style="margin-top:0; font-size:14px; color:var(--muted);">Add New Inventory Item</h3>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <input type="text" id="inv-category" placeholder="Category (e.g. Rings)"
-            style="padding:8px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white; flex:1;">
-          <input type="text" id="inv-name" placeholder="Item Name"
-            style="padding:8px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white; flex:1;">
-          <input type="number" id="inv-stock" placeholder="Stock Qty"
-            style="padding:8px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white; width:100px;">
-          <button onclick="addInventory()"
-            style="padding:8px 16px; background:var(--green); border:none; border-radius:4px; font-weight:bold; cursor:pointer; color:#000;">Add</button>
+          <input type="text" id="inv-category" placeholder="Category (e.g. Rings)" style="padding:8px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white; flex:1;">
+          <input type="text" id="inv-name" placeholder="Item Name" style="padding:8px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white; flex:1;">
+          <input type="number" id="inv-stock" placeholder="Stock Qty" style="padding:8px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white; width:100px;">
+          <button onclick="addInventory()" style="padding:8px 16px; background:var(--green); border:none; border-radius:4px; font-weight:bold; cursor:pointer; color:#000;">Add</button>
         </div>
       </div>
 
@@ -280,6 +115,7 @@
               <th>Category</th>
               <th>Item Name</th>
               <th class="num">Stock</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody id="inv-tbody"></tbody>
@@ -332,13 +168,11 @@
         summary = await r1.json();
         forecast = await r2.json();
       } catch (e) {
-        // error handling...
         console.error(e);
         return;
       }
 
-      document.getElementById('banner').textContent =
-        'PRELIMINARY — ' + forecast.data_warning;
+      document.getElementById('banner').textContent = 'PRELIMINARY — ' + forecast.data_warning;
 
       // Coverage cards
       const cov = summary.coverage;
@@ -418,7 +252,7 @@
       // Load Inventory
       document.getElementById('inventory-section').style.display = 'block';
 
-      // Decode JWT to check role (simple base64 decode)
+      // Decode JWT to check role
       try {
         const payload = JSON.parse(atob(authToken.split('.')[1]));
         if (payload.role === 'owner') {
@@ -435,14 +269,22 @@
       });
       const items = await res.json();
       const tbody = document.getElementById('inv-tbody');
+      
       tbody.innerHTML = items.map(i => `
-    <tr>
-      <td>${i.id}</td>
-      <td>${esc(i.category)}</td>
-      <td>${esc(i.item_name)}</td>
-      <td class="num" style="font-weight:bold; color:${i.stock < 15 ? 'var(--red)' : 'var(--green)'}">${i.stock}</td>
-    </tr>
-  `).join('');
+        <tr>
+          <td>${i.id}</td>
+          <td>${esc(i.category)}</td>
+          <td>${esc(i.item_name)}</td>
+          <td class="num" style="font-weight:bold; color:${i.stock < 15 ? 'var(--red)' : 'var(--green)'}">${i.stock}</td>
+          <td>
+            <button onclick="sellItem(${i.id})" style="padding:4px 8px; background:var(--accent); border:none; border-radius:4px; cursor:pointer; font-size:11px; color:#000; font-weight:bold;">Sell</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Show/Hide Low Stock Alert
+      const lowStockCount = items.filter(i => i.stock < 15).length;
+      document.getElementById('low-stock-alert').style.display = lowStockCount > 0 ? 'block' : 'none';
     }
 
     async function addInventory() {
@@ -468,6 +310,29 @@
         loadInventory(); // Refresh table
       } else {
         alert("Failed to add. Are you logged in as staff?");
+      }
+    }
+
+    async function sellItem(id) {
+      const qtyStr = prompt("How many items to sell?");
+      if (!qtyStr) return;
+      const qty = parseInt(qtyStr);
+      if (isNaN(qty) || qty <= 0) return alert("Enter a valid number");
+
+      const res = await fetch('http://localhost:8000/api/sales', {
+        method: 'POST',
+        headers: {
+          "Authorization": "Bearer " + authToken,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ item_id: id, quantity: qty })
+      });
+
+      if (res.ok) {
+        loadInventory(); // Refresh the table instantly
+      } else {
+        const err = await res.json();
+        alert("Failed: " + err.detail);
       }
     }
 
