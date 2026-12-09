@@ -253,6 +253,40 @@
       </div>
     </section>
 
+    <section id="inventory-section" style="display:none; margin-top:32px;">
+      <h2>Inventory Management</h2>
+
+      <!-- Add Item Form (Only visible to Owner) -->
+      <div id="add-item-form" class="card" style="display:none; margin-bottom:16px;">
+        <h3 style="margin-top:0; font-size:14px; color:var(--muted);">Add New Inventory Item</h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input type="text" id="inv-category" placeholder="Category (e.g. Rings)"
+            style="padding:8px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white; flex:1;">
+          <input type="text" id="inv-name" placeholder="Item Name"
+            style="padding:8px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white; flex:1;">
+          <input type="number" id="inv-stock" placeholder="Stock Qty"
+            style="padding:8px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white; width:100px;">
+          <button onclick="addInventory()"
+            style="padding:8px 16px; background:var(--green); border:none; border-radius:4px; font-weight:bold; cursor:pointer; color:#000;">Add</button>
+        </div>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="card" style="padding:0; overflow-x:auto;">
+        <table id="inv-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Item Name</th>
+              <th class="num">Stock</th>
+            </tr>
+          </thead>
+          <tbody id="inv-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <div class="footer">
       Preliminary pipeline demonstration. The Random Forest is trained and evaluated
       against a moving-average baseline, but 11 weeks is not enough to validate seasonal
@@ -380,6 +414,61 @@
       };
       sel.addEventListener('change', draw);
       draw();
+
+      // Load Inventory
+      document.getElementById('inventory-section').style.display = 'block';
+
+      // Decode JWT to check role (simple base64 decode)
+      try {
+        const payload = JSON.parse(atob(authToken.split('.')[1]));
+        if (payload.role === 'owner') {
+          document.getElementById('add-item-form').style.display = 'block';
+        }
+      } catch (e) { console.error("Could not parse token"); }
+
+      loadInventory();
+    }
+
+    async function loadInventory() {
+      const res = await fetch('http://localhost:8000/api/inventory', {
+        headers: { "Authorization": "Bearer " + authToken }
+      });
+      const items = await res.json();
+      const tbody = document.getElementById('inv-tbody');
+      tbody.innerHTML = items.map(i => `
+    <tr>
+      <td>${i.id}</td>
+      <td>${esc(i.category)}</td>
+      <td>${esc(i.item_name)}</td>
+      <td class="num" style="font-weight:bold; color:${i.stock < 15 ? 'var(--red)' : 'var(--green)'}">${i.stock}</td>
+    </tr>
+  `).join('');
+    }
+
+    async function addInventory() {
+      const category = document.getElementById('inv-category').value;
+      const item_name = document.getElementById('inv-name').value;
+      const stock = parseInt(document.getElementById('inv-stock').value);
+
+      if (!category || !item_name || isNaN(stock)) return alert("Fill all fields");
+
+      const res = await fetch('http://localhost:8000/api/inventory', {
+        method: 'POST',
+        headers: {
+          "Authorization": "Bearer " + authToken,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ category, item_name, stock })
+      });
+
+      if (res.ok) {
+        document.getElementById('inv-category').value = '';
+        document.getElementById('inv-name').value = '';
+        document.getElementById('inv-stock').value = '';
+        loadInventory(); // Refresh table
+      } else {
+        alert("Failed to add. Are you logged in as staff?");
+      }
     }
 
     function drawLineChart(svg, weekly) {
