@@ -1,0 +1,188 @@
+{
+  "preliminary": true,
+  "data_warning": "Only 11 weeks of data; forecast trained on 4 weeks and tested on 3 per category. Not statistically meaningful. Not a validated seasonal model. Presented to demonstrate the forecasting pipeline; FYP-II will retrain on >= 6 months of data including Eid and wedding-season weeks.",
+  "method": {
+    "features": [
+      "lag_1",
+      "lag_2",
+      "rolling_mean_4",
+      "week_of_year"
+    ],
+    "model": "RandomForestRegressor(n_estimators=100, max_depth=3, min_samples_leaf=2)",
+    "baseline": "mean of last 4 training weeks, held constant",
+    "metric": "mean_absolute_error",
+    "split": "chronological, last 3 weeks held out for test"
+  },
+  "results": [
+    {
+      "category": "Bangles, Kangan & Karay",
+      "weeks_used": 11,
+      "train_weeks": 4,
+      "test_weeks": 3,
+      "last_4_actual": [
+        16,
+        16,
+        18,
+        17
+      ],
+      "baseline_next_week": 16.75,
+      "rf_next_week": 16.75,
+      "baseline_mae": 0.75,
+      "rf_mae": 0.88,
+      "rf_beats_baseline": false
+    },
+    {
+      "category": "Bracelets",
+      "weeks_used": 11,
+      "train_weeks": 4,
+      "test_weeks": 3,
+      "last_4_actual": [
+        10,
+        10,
+        8,
+        7
+      ],
+      "baseline_next_week": 8.75,
+      "rf_next_week": 8.4,
+      "baseline_mae": 1.17,
+      "rf_mae": 1.19,
+      "rf_beats_baseline": false
+    },
+    {
+      "category": "Bridal Head & Forehead Ornaments",
+      "weeks_used": 11,
+      "train_weeks": 4,
+      "test_weeks": 3,
+      "last_4_actual": [
+        10,
+        9,
+        10,
+        7
+      ],
+      "baseline_next_week": 9.0,
+      "rf_next_week": 8.49,
+      "baseline_mae": 1.17,
+      "rf_mae": 1.12,
+      "rf_beats_baseline": true
+    },
+    {
+      "category": "Bridal Jewellery Sets",
+      "weeks_used": 11,
+      "train_weeks": 4,
+      "test_weeks": 3,
+      "last_4_actual": [
+        9,
+        7,
+        7,
+        6
+      ],
+      "baseline_next_week": 7.25,
+      "rf_next_week": 8.01,
+      "baseline_mae": 1.33,
+      "rf_mae": 1.34,
+      "rf_beats_baseline": false
+    },
+    {
+      "category": "Earrings & Tops",
+      "weeks_used": 11,
+      "train_weeks": 4,
+      "test_weeks": 3,
+      "last_4_actual": [
+        29,
+        32,
+        31,
+        31
+      ],
+      "baseline_next_week": 30.75,
+      "rf_next_week": 31.27,
+      "baseline_mae": 0.42,
+      "rf_mae": 0.41,
+      "rf_beats_baseline": true
+    },
+    {
+      "category": "Hair Accessories",
+      "weeks_used": 11,
+      "train_weeks": 4,
+      "test_weeks": 3,
+      "last_4_actual": [
+        11,
+        12,
+        12,
+        11
+      ],
+      "baseline_next_week": 11.5,
+      "rf_next_week": 12.35,
+      "baseline_mae": 0.58,
+      "rf_mae": 0.56,
+      "rf_beats_baseline": true
+    },
+    {
+      "category": "Lockets",
+      "weeks_used": 11,
+      "train_weeks": 4,
+      "test_weeks": 3,
+      "last_4_actual": [
+        18,
+        21,
+        19,
+        21
+      ],
+      "baseline_next_week": 19.75,
+      "rf_next_week": 18.84,
+      "baseline_mae": 1.33,
+      "rf_mae": 1.39,
+      "rf_beats_baseline": false
+    },
+    {
+      "category": "Necklaces & Necklace Sets",
+      "weeks_used": 11,
+      "train_weeks": 4,
+      "test_weeks": 3,
+      "last_4_actual": [
+        15,
+        15,
+        14,
+        15
+      ],
+      "baseline_next_week": 14.75,
+      "rf_next_week": 13.4,
+      "baseline_mae": 1.17,
+      "rf_mae": 1.26,
+      "rf_beats_baseline": false
+    },
+    {
+      "category": "Other Accessories",
+      "weeks_used": 11,
+      "train_weeks": 4,
+      "test_weeks": 3,
+      "last_4_actual": [
+        8,
+        6,
+        8,
+        8
+      ],
+      "baseline_next_week": 7.5,
+      "rf_next_week": 7.92,
+      "baseline_mae": 0.67,
+      "rf_mae": 0.69,
+      "rf_beats_baseline": false
+    },
+    {
+      "category": "Rings",
+      "weeks_used": 11,
+      "train_weeks": 4,
+      "test_weeks": 3,
+      "last_4_actual": [
+        29,
+        29,
+        27,
+        30
+      ],
+      "baseline_next_week": 28.75,
+      "rf_next_week": 29.04,
+      "baseline_mae": 1.0,
+      "rf_mae": 1.0,
+      "rf_beats_baseline": false
+    }
+  ]
+}
