@@ -97,9 +97,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 async function main() {
   let summary, forecast;
   try {
-    const [r1, r2] = await Promise.all([
-      fetch('../outputs/summary.json'),
-      fetch('../outputs/forecast.json')
+      const [r1, r2] = await Promise.all([
+      fetch('http://localhost:8000/api/summary'),
+      fetch('http://localhost:8000/api/forecast')
     ]);
     if (!r1.ok || !r2.ok) throw new Error('HTTP ' + r1.status + ' / ' + r2.status);
     summary = await r1.json();
